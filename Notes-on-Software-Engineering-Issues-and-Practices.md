@@ -1,5 +1,8 @@
 ## Index
 - [Warning: using addresses as search keys can cause an ABA address-recycling bug](#aba)
+- [Use const more](#const)
+
+---
 
 ## Warning: using addresses as search keys can cause an ABA address-recycling bug
 
@@ -14,3 +17,11 @@ In many parts of the code we use addresses of objects to search for their presen
 In this way, I am mistaking an "old message that I should ignore" for a "oh no, a job has expired" message.
 
 The way to fix this: create a unique sequence number for each StandardJob (static variable inside the constructor that gets incremented). Then, before sending the message, the Alarm could, for instance, check that the sequence number of the job at address 0xAAAAA has not changed. Or, the message could be sent regardless, and the recipient of the message would then do the check. In essence, the check is: "yes, there is a job at that address you're telling me about, but let me checked if it's really the job you mean".
+
+---
+
+# Use const more
+
+The code was initially developed by people who hadn't touched C++ in up to decades, and so const isn't used enough, along with references, etc.  
+
+---
