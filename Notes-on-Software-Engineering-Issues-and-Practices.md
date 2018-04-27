@@ -1,3 +1,6 @@
+## Index
+- [Warning: using addresses as search keys can cause an ABA address-recycling bug](#aba)
+
 ## Warning: using addresses as search keys can cause an ABA address-recycling bug
 
 In many parts of the code we use addresses of objects to search for their presence in lists. This is susceptible to the ABA address-recycling bug. For instance:
