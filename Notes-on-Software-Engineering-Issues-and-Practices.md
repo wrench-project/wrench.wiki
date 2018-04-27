@@ -1,6 +1,6 @@
 ## Index
 - [ABA Bug](#aba-bug)
-- [Better C++](#better-c++)
+- [Better Code](#better-code)
 
 ---
 
@@ -21,7 +21,7 @@ The way to fix this: create a unique sequence number for each StandardJob (stati
 
 ---
 
-# Better C++
+# Better Code
 
 The code was initially developed by people who hadn't touched C++ in up to decades, and so const isn't used enough, along with references, etc.  
 
