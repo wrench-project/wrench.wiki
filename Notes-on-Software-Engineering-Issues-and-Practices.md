@@ -1,6 +1,6 @@
 ## Index
 - [Warning: using addresses as search keys can cause an ABA address-recycling bug](#aba)
-- [Use const more](#const)
+- [Use const more](#use-const-more)
 
 ---
 
