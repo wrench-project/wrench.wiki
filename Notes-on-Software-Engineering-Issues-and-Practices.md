@@ -4,12 +4,12 @@
 
 ---
 
-## Warning: using addresses as search keys can cause an ABA address-recycling bug
+## ABA Bug
 
 Using addresses as search keys can cause an ABA address-recycling bug.
 In many parts of the code we use addresses of objects to search for their presence in lists. This is susceptible to the ABA address-recycling bug. For instance:
 
-  - I allocate a StandardJob, which has adress 0xAAAA
+  - I allocate a StandardJob, which has address 0xAAAA
   - I start an Alarm to let me know that that job has expired
   - The job completes normally well ahead of the expiration
   - I allocate ANOTHER StandardJob, which ALSO has address 0xAAAA because the heap allocator reuses the same location
