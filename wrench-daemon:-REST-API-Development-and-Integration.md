@@ -4,13 +4,17 @@ Develop a REST API for (a subset of) WRENCH, and a Python API on top of it.
 
 # Current Status as of 09/16/2022
 
-There is a working toy implementation of the REST API in the `wrench-daemon` branch of the 
-[wrench repository](https://github.com/wrench-project/wrench).
-
-There is a working toy implementation of the Python API in 
+- There is a working toy implementation of the REST API in the `wrench-daemon` branch of the 
+[wrench repository](https://github.com/wrench-project/wrench), 
+- There is a working toy implementation of the Python API in 
 [this repository](https://github.com/wrench-project/wrench-python-api)
 
-The REST API is completely ad-hoc, and the `wrench-daemon` uses [httplib](https://github.com/yhirose/cpp-httplib)
+**Downsides**:
+  - The REST API is completely ad-hoc, and the `wrench-daemon` uses [httplib](https://github.com/yhirose/cpp-httplib), which is pretty low-level
+  - The documentation is generated completely ad-hoc using a bunch of weird ad-hoc scripts
+
+
+
 
     - There is an implementation that works right now, with
       by-hand Python code that places add-hoc REST calls to the
