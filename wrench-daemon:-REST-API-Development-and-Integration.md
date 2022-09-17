@@ -43,7 +43,7 @@ Here are the project objectives, broadly speaking:
 
 ---
 
-## Use CrowCPP
+## 1. Use CrowCPP
 
   - Look at CrowCPP at [https://github.com/CrowCpp/Crow](https://github.com/CrowCpp/Crow)
   - Play with it to understand how it works by doing a small standalone example
@@ -52,13 +52,13 @@ Here are the project objectives, broadly speaking:
   - If it works, then decide if it's worthwhile
   - If it's worthwhile then go for it and replace all current routes in the same manner
 
-## Update the REST API and Python API
+## 2. Update the REST API and Python API
 
   - Update the code and/or OpenAPI Specification so that they match
     - Right now the OpenAPI specifies (I think) way more than that the code actually does
   - Update the Python API Accordingly
 
-## Evolve the REST API and Python API
+## 3. Evolve the REST API and Python API
 
   - Define what new things to add to these APIs, and add them, until the end of the project
 
