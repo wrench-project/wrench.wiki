@@ -1,10 +1,10 @@
-# Objective
+## Overall Goal
 
 Develop a REST API for (a subset of) WRENCH, and a Python API on top of it.
 
-# Current Status as of 09/16/2022
+## Current Status as of 09/16/2022
 
-- There is a working toy implementation of the REST API in the `wrench-daemon` branch of the 
+- There is a working toy implementation of the REST API in the **`wrench-daemon` branch** of the 
 [wrench repository](https://github.com/wrench-project/wrench), 
 - There is a working toy implementation of the Python API in 
 [this repository](https://github.com/wrench-project/wrench-python-api)
@@ -12,26 +12,20 @@ Develop a REST API for (a subset of) WRENCH, and a Python API on top of it.
 **Downsides**:
   - The REST API is completely ad-hoc, and the `wrench-daemon` uses [httplib](https://github.com/yhirose/cpp-httplib), which is pretty low-level
   - The documentation is generated completely ad-hoc using a bunch of weird ad-hoc scripts
+  
+As expected, techniques exist for REST API generation/documentation, etc. As a first step, there is a `wrench-openapi.json` file in `tools/wrench/wrench-daemon/doc` that defines a good (but small) REST API for WRENCH using the OpenAPI format. To look at the documentation: 
+  
+  - Go to [https://editor.swagger.io/](https://editor.swagger.io/)
+  - Erase the sample text there
+  - Copy-and-Paste the content of file `wrench-openapi.json` in there
+  - Annoyingly, the content will be displayed in YAML, not JSON
+  - In there, you can modify/tweak anything you want
+    - For instance, to create a new path, just copy-and-paste one and modify the copy
+  - On the right, you see the beautiful generated documentation
+  - You can export it back to JSON ("Convert and save as JSON")
 
-
-
-
-    - There is an implementation that works right now, with
-      by-hand Python code that places add-hoc REST calls to the
-      wrench-daemon C++ code, which then handles it
-    - There is the above .son file, while specifis the API nicely, with
-      the advantage that the doc is generated.
-    - There is currently no connection between the son anjd the implementation
-
-
-- Step 0:
-    - Go to https://editor.swagger.io/
-        - Erase sample text there
-        - Copy wrench-openapi.json in there
-            - Will be in YAML, which you want to modify/tweak
-            - But later you can export in JSON "Convert and save as jSON"
-        - Copy-and-past paths to create a new one
-
+         
+XXXX
 
 
 - Step 1: Investigate an (easier?) alternative to httplib
