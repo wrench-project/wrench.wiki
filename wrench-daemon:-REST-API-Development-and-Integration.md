@@ -1,6 +1,8 @@
-## Overall Goal
+## Overall Aim
 
 Develop a REST API for (a subset of) WRENCH, and a Python API on top of it.
+
+---
 
 ## Current Status as of 09/16/2022
 
@@ -24,8 +26,20 @@ As expected, techniques exist for REST API generation/documentation, etc. As a f
   - On the right, you see the beautiful generated documentation
   - You can export it back to JSON ("Convert and save as JSON")
 
-         
-XXXX
+Now, there is NO CONNECTION right now between the content of this JSON file and what's actually implemented. The JSON is a standard (and automatically documented) was of describing a REST API, and the REST API that is implemented is totally ad-hoc. That should change. 
+
+---
+
+## Project Objectives
+
+Here are the project objectives, broadly speaking:
+
+  1. Specify the REST API using the OpenAPI Format, and have the automatically-generated (by Swagger) documentation added to the WRENCH on-line documentation
+  2. Implement the REST API clien/server side following the OpenAPI API specification
+  3. Move away from `httplib` and instead use CrowCPP: [https://github.com/CrowCpp/Crow](https://github.com/CrowCpp/Crow)
+
+1 and 2 are key. 3 is not technically necessary, but may be super-nice? 
+
 
 
 - Step 1: Investigate an (easier?) alternative to httplib
