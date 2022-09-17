@@ -34,38 +34,32 @@ Now, there is NO CONNECTION right now between the content of this JSON file and 
 
 Here are the project objectives, broadly speaking:
 
-  1. Specify the REST API using the OpenAPI Format, and have the automatically-generated (by Swagger) documentation added to the WRENCH on-line documentation
-  2. Implement the REST API clien/server side following the OpenAPI API specification
-  3. Move away from `httplib` and instead use CrowCPP: [https://github.com/CrowCpp/Crow](https://github.com/CrowCpp/Crow)
-
-1 and 2 are key. 3 is not technically necessary, but may be super-nice? 
+  1. Move away from `httplib` and instead use CrowCPP: [https://github.com/CrowCpp/Crow](https://github.com/CrowCpp/Crow), so that it's less code to create/add routes
+  2. Specify the REST API using the OpenAPI Format, and have the automatically-generated (by Swagger) documentation added to the WRENCH on-line documentation
+  3. Implement the REST API clien/server side following the OpenAPI API specification
 
 
+2 and 3 are key. 1 is not technically necessary, but could be super-nice. Let's go for it for now and see what happens.
 
-- Step 1: Investigate an (easier?) alternative to httplib
-    - Look at CROW cpp https://github.com/CrowCpp/Crow
-    - Play with it to understand how it works by doing a small standalone example
-    - Goal: replace the use of httplib by CROW,
-        - Replace a root that exists using CROW, and see if it works
-    - Rationale: less work to create/add routes with CROW
-        - Check wether it's worth it, and if not
+---
 
-- Step 2:
-    - Update all routes in current implementation using CROW
-        - comment out most of the code and do just one route, and do it
-          incrementally
-    - Check that everything works
+## Use CrowCPP
 
-- Step 3: Do a good Python/REST API
-    - Start modifying:
-        - routes based on JSON spec
-        - python API
+  - Look at CrowCPP at [https://github.com/CrowCpp/Crow](https://github.com/CrowCpp/Crow)
+  - Play with it to understand how it works by doing a small standalone example
+  - Replace a route that exists in the current API (initSimulation?) using CROW, and see if it works
+     - Likely just comment-out all other routes to make it easy
+  - If it works, then decide if it's worthwhile
+  - If it's worthwhile then go for it and replace all current routes in the same manner
 
-    - Evolve JSON spec as needed
+## Update the REST API and Python API
+
+  - Update the code and/or OpenAPI Specification so that they match
+    - Right now the OpenAPI specifies (I think) way more than that the code actually does
+  - Update the Python API Accordingly
+
+## Evolve the REST API and Python API
+
+  - Define what new things to add to these APIs, and add them, until the end of the project
 
 
-
-PERHAPS FOR LATER:
-    - There are tools to take in the JSON and generate the Python code of the clien API automatically (swagger.io)
-        - Never tried it. Could be useful, but we need a top-level Pythong API anyway
-        - Question: is this something to pursue/worth it?
