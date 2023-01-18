@@ -4,7 +4,7 @@ Develop a REST API for (a subset of) WRENCH, and a Python API on top of it.
 
 ---
 
-## Current Status as of 09/16/2022
+## Current Status as of 01/18/2023
 
 - There is a working toy implementation of the REST API in the **`wrench-daemon` branch** of the 
 [wrench repository](https://github.com/wrench-project/wrench), 
