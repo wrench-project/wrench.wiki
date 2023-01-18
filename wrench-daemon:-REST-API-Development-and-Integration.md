@@ -34,7 +34,7 @@ Now, there is NO CONNECTION right now between the content of this JSON file and 
 
 Here are the project objectives, broadly speaking:
 
-  1. Move away from `httplib` and instead use CrowCPP: [https://github.com/CrowCpp/Crow](https://github.com/CrowCpp/Crow), so that it's less code to create/add routes
+  1. Move away from `httplib` and instead use CrowCPP: [https://github.com/CrowCpp/Crow](https://github.com/CrowCpp/Crow), so that it's less code to create/add routes and so that more dynamic routes can be created
   2. Specify the REST API using the OpenAPI Format, and have the automatically-generated (by Swagger) documentation added to the WRENCH on-line documentation
   3. Implement the REST API clien/server side following the OpenAPI API specification
 
@@ -47,10 +47,13 @@ Here are the project objectives, broadly speaking:
 
   - Look at CrowCPP at [https://github.com/CrowCpp/Crow](https://github.com/CrowCpp/Crow)
   - Play with it to understand how it works by doing a small standalone example
+  - Note that the specification in `wrench-openapi.json` has routes in which, for instance, there is a simulation ID as part of the route. This is currently not doable in our bare-bone implementation that does not use CrowCPP. We were told that with CrowCPP this could be done easily, which should be verified
+  - Create a branch `wrench-daemon-crowcpp` off the `wrench-daemon` branch
   - Replace a route that exists in the current API (initSimulation?) using CROW, and see if it works
      - Likely just comment-out all other routes to make it easy
-  - If it works, then decide if it's worthwhile
-  - If it's worthwhile then go for it and replace all current routes in the same manner
+  - If all the above seems to work, then decide if it's worthwhile to move over to CrowCPP (most likely yes)
+  - If deemed worth while then go for it and replace all current routes in the same manner in the `wrench-daemon-crowcpp` branch
+  - When done, merge is all back into the `wrench-daemon` branch
 
 ## 2. Update the REST API and Python API
 
