@@ -11,3 +11,6 @@ We need to think of what functionality the different storage services should pro
   - Is the same FileLocation abstraction really applicable to all?   (FileServiceProxy is already overriding it, perhaps they should all override it?)
   - It makes no sense for StorageService to declare the file systems
   - Do they all provide all "meta" operations?
+
+** Tons of small problems/questions **
+  - Should BUFFER_SIZE be a StorageServiceProperty? what about CACHING_BEHAVIOR??? 
